@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+ <html>
+ <title>ujiangenap</title>
+ <script>
+ // Data transaksi
+let transaksi = [
+  {
+    jenis: "kaos",
+    harga: 30000,
+    jumlah: 30,
+    sesi: "Siang"
+  },
+  {
+    jenis: "Jaket",
+    harga: 75000,
+    jumlah: 30,
+    sesi: "Malam"
+  }
+];
+
+let totalDiskonSemua = 0;
+let totalPendapatan = 0;
+
+transaksi.forEach((t, index) => {
+  let totalHarga = t.harga * t.jumlah;
+  let diskon = 0;
+
+  // Aturan diskon
+  if (t.sesi === "Malam") {
+    diskon = totalHarga * 0.25;
+  }
+
+  let totalBayar = totalHarga - diskon;
+
+  totalDiskonSemua += diskon;
+  totalPendapatan += totalBayar;
+
+  console.log(`=== Transaksi ke-${index + 1} ===`);
+  console.log(`Jenis baju: ${t.jenis}`);
+  console.log(`Harga satuan: ${t.harga}`);
+  console.log(`Jumlah baju dibeli: ${t.jumlah}`);
+  console.log(`Sesi pembelian (Pagi / Siang / Malam): ${t.sesi}`);
+  console.log(`Jenis Baju : ${t.jenis}`);
+  console.log(`Sesi       : ${t.sesi}`);
+  console.log(`Total Harga : Rp ${totalHarga}`);
+  console.log(`Diskon      : Rp ${diskon}`);
+  console.log(`Total Bayar : Rp ${totalBayar}`);
+  console.log("");
+});
+
+// Rekap akhir
+console.log("=== REKAP AKHIR PENJUALAN ===");
+console.log(`Total Transaksi : ${transaksi.length}`);
+console.log(`Total Diskon    : Rp ${totalDiskonSemua}`);
+console.log(`Total Pendapatan: Rp ${totalPendapatan}`);
+console.log(
+  `Rata-rata Pendapatan: Rp ${totalPendapatan / transaksi.length}`
+);
+ </script>
+ </html>
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
